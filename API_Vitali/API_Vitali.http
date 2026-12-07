@@ -1,0 +1,104 @@
+@API_Vitali_HostAddress = https://localhost:7259
+
+### REGISTRAR PACIENTE
+
+POST {{API_Vitali_HostAddress}}/api/Paciente
+Content-Type: application/json
+
+{
+  "nombre": "Carlos Rodriguez",
+  "cedula": "723456789",
+  "fechaNacimiento": "1985-06-15",
+  "genero": "Masculino",
+  "direccion": "San Carlos",
+  "telefono": "88887777",
+  "correo": "carlos@ejemplo.com",
+  "estadoClinico": "Estable"
+}
+
+### ACTUALIZAR PACIENTE
+
+PUT {{API_Vitali_HostAddress}}/api/Paciente/723456789
+Content-Type: application/json
+
+{
+  "telefono": "88889999",
+  "estadoClinico": "En tratamiento"
+}
+
+### CONSULTAR PACIENTE
+
+GET {{API_Vitali_HostAddress}}/api/Paciente/cedula/723456789
+
+### ELIMINAR PACIENTE
+
+DELETE https://localhost:7259/api/Paciente/723456789
+
+### REGISTRAR MEDICO
+
+POST https://localhost:7259/api/Medico
+Content-Type: application/json
+
+{
+  "nombre": "Andres Vargas",
+  "cedulaProfesional": "MED001",
+  "especialidad": "Medicina General",
+  "telefono": "88887777",
+  "correo": "avargas@vitali.com",
+  "horarioConsulta": "Lunes a Viernes 8:00 a 16:00",
+  "estado": "Activo"
+}
+
+### ACTUALIZAR MEDICO
+
+PUT https://localhost:7259/api/Medico/1
+Content-Type: application/json
+
+{
+  "especialidad": "Cardiología",
+  "telefono": "88889999",
+  "horarioConsulta": "Lunes a Viernes 7:00 a 15:00"
+}
+
+
+### REGISTRAR CITA MEDICA
+
+POST https://localhost:7259/api/Cita
+Content-Type: application/json
+
+{
+  "idPaciente": 1,
+  "idMedico": 1,
+  "fecha": "2026-12-15",
+  "hora": "09:00:00",
+  "especialidad": "Medicina General",
+  "estado": "Pendiente"
+}
+
+  ### PRUEBA DE CITA DUPLICADA
+
+POST https://localhost:7259/api/Cita
+Content-Type: application/json
+
+{
+  "idPaciente": 1,
+  "idMedico": 1,
+  "fecha": "2026-12-15",
+  "hora": "09:00:00",
+  "especialidad": "Medicina General",
+  "estado": "Pendiente"
+}
+
+### ACTUALIZAR CITA MEDICA
+
+PUT https://localhost:7259/api/Cita/1
+Content-Type: application/json
+
+{
+  "hora": "10:30:00",
+  "estado": "Confirmada"
+}
+
+### ELIMINAR CITA MEDICA
+
+DELETE https://localhost:7259/api/Cita/1
